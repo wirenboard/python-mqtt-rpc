@@ -2,14 +2,14 @@
 
 
 
-_shtab_shtab_option_strings=('-h' '--help' '-b' '--broker' '-d' '--driver' '-s' '--service' '-m' '--method' '-a' '--args' '-t' '--timeout')
+_shtab_mqtt_rpc_client_option_strings=('-h' '--help' '-b' '--broker' '-d' '--driver' '-s' '--service' '-m' '--method' '-a' '--args' '-t' '--timeout')
 
 
 
 
 
-_shtab_shtab__h_nargs=0
-_shtab_shtab___help_nargs=0
+_shtab_mqtt_rpc_client__h_nargs=0
+_shtab_mqtt_rpc_client___help_nargs=0
 
 
 # $1=COMP_WORDS[1]
@@ -71,7 +71,7 @@ _set_new_action() {
 #     hello="world"
 #     x="hello"
 #     ${!x} -> ${hello} -> "world"
-_shtab_shtab() {
+_shtab_mqtt_rpc_client() {
   local completing_word="${COMP_WORDS[COMP_CWORD]}"
   local previous_word="${COMP_WORDS[COMP_CWORD-1]}"
   local completed_positional_actions
@@ -85,7 +85,7 @@ _shtab_shtab() {
   local sub_parsers
   COMPREPLY=()
 
-  local prefix=_shtab_shtab
+  local prefix=_shtab_mqtt_rpc_client
   local word_index=0
   local pos_only=0 # "--" delimeter not encountered yet
   _set_parser_defaults
@@ -147,4 +147,4 @@ _shtab_shtab() {
   return 0
 }
 
-complete -o filenames -F _shtab_shtab mqtt-rpc-client
+complete -o filenames -F _shtab_mqtt_rpc_client mqtt-rpc-client
