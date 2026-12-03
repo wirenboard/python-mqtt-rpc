@@ -6,12 +6,12 @@
 
 
 # Parse current commandline:
-# - _shtab_wb_common_cmdpath=(sub)command path seen so far
-# - _shtab_wb_common_npos=number of positional arguments given after it
-# - options are skipped based on _shtab_wb_common_opts_with_value & _shtab_wb_common_commands lists
-function _shtab_wb_common_scan
-  set -g _shtab_wb_common_cmdpath ''
-  set -g _shtab_wb_common_npos 0
+# - _shtab_mqtt_rpc_client_cmdpath=(sub)command path seen so far
+# - _shtab_mqtt_rpc_client_npos=number of positional arguments given after it
+# - options are skipped based on _shtab_mqtt_rpc_client_opts_with_value & _shtab_mqtt_rpc_client_commands lists
+function _shtab_mqtt_rpc_client_scan
+  set -g _shtab_mqtt_rpc_client_cmdpath ''
+  set -g _shtab_mqtt_rpc_client_npos 0
   set -l tokens (commandline -opc)
   set -e tokens[1]
   set -l expect_value 0
@@ -24,43 +24,43 @@ function _shtab_wb_common_scan
       case '--*=*'
         continue
       case '-*'
-        if contains -- $t $_shtab_wb_common_opts_with_value
+        if contains -- $t $_shtab_mqtt_rpc_client_opts_with_value
           set expect_value 1
         end
         continue
       case '*'
-        if test $_shtab_wb_common_npos -eq 0
+        if test $_shtab_mqtt_rpc_client_npos -eq 0
           set -l candidate $t
-          if test -n "$_shtab_wb_common_cmdpath"
-            set candidate "$_shtab_wb_common_cmdpath $t"
+          if test -n "$_shtab_mqtt_rpc_client_cmdpath"
+            set candidate "$_shtab_mqtt_rpc_client_cmdpath $t"
           end
-          if contains -- $candidate $_shtab_wb_common_commands
-            set -g _shtab_wb_common_cmdpath $candidate
+          if contains -- $candidate $_shtab_mqtt_rpc_client_commands
+            set -g _shtab_mqtt_rpc_client_cmdpath $candidate
             continue
           end
         end
-        set -g _shtab_wb_common_npos (math $_shtab_wb_common_npos + 1)
+        set -g _shtab_mqtt_rpc_client_npos (math $_shtab_mqtt_rpc_client_npos + 1)
     end
   end
 end
 
 # Condition helper: true if the current (sub)command path equals the given one.
-function _shtab_wb_common_using
-  _shtab_wb_common_scan
-  test "$_shtab_wb_common_cmdpath" = "$argv"
+function _shtab_mqtt_rpc_client_using
+  _shtab_mqtt_rpc_client_scan
+  test "$_shtab_mqtt_rpc_client_cmdpath" = "$argv"
 end
 
-set -g _shtab_wb_common_commands 
-set -g _shtab_wb_common_opts_with_value --args --broker --driver --method --service --timeout -a -b -d -m -s -t
+set -g _shtab_mqtt_rpc_client_commands 
+set -g _shtab_mqtt_rpc_client_opts_with_value --args --broker --driver --method --service --timeout -a -b -d -m -s -t
 
 complete -c mqtt-rpc-client -e
 complete -c mqtt-rpc-client -f
 
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s h -l help -d 'show this help message and exit'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s b -l broker -x -d 'MQTT broker url (default: unix:///var/run/mosquitto/mosquitto.sock)'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s d -l driver -x -d 'Driver name (default: None)'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s s -l service -x -d 'Service name (default: None)'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s m -l method -x -d 'Method name (default: None)'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s a -l args -x -d 'Method arguments (default: {})'
-complete -c mqtt-rpc-client -n _shtab_wb_common_using -s t -l timeout -x -d 'Timeout in seconds (default: 10)'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s h -l help -d 'show this help message and exit'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s b -l broker -x -d 'MQTT broker url (default: unix:///var/run/mosquitto/mosquitto.sock)'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s d -l driver -x -d 'Driver name (default: None)'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s s -l service -x -d 'Service name (default: None)'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s m -l method -x -d 'Method name (default: None)'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s a -l args -x -d 'Method arguments (default: {})'
+complete -c mqtt-rpc-client -n _shtab_mqtt_rpc_client_using -s t -l timeout -x -d 'Timeout in seconds (default: 10)'
 
